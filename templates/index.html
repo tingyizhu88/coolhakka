@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f4ed"><meta name="description" content="每天三分鐘，練一點生活客語。">
+  <title>HakkaDaily｜客語日日練</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#home" aria-label="HakkaDaily 首頁"><span class="brand-mark">客</span><span>HakkaDaily<small>客語日日練</small></span></a><button class="settings-button" id="settings-open" aria-label="開啟設定">⚙</button></header>
+  <main>
+    <section class="view active" id="view-home" aria-labelledby="home-title">
+      <div class="greeting"><p class="eyebrow" id="today-label">每日一點，日日有進步</p><h1 id="home-title">用客語，<em>說說今天。</em></h1><p class="intro">忙碌生活裡，也留三分鐘給熟悉的聲音。</p></div>
+      <div class="daily-strip"><span class="sun-icon">☀</span><span>今日練習 <strong>約 3 分鐘</strong></span><span class="dialect-label" id="dialect-label">四縣腔</span></div>
+      <div class="section-heading"><div><p class="eyebrow">COMMUTE · 01</p><h2>通勤微學習</h2></div><span class="lesson-count" id="lesson-count">載入中</span></div>
+      <div id="lesson-list" class="lesson-list"><div class="loading-card">正在準備今天的練習…</div></div>
+    </section>
+    <section class="view" id="view-coach" aria-labelledby="coach-title">
+      <div class="greeting"><p class="eyebrow">SPEAKING · 02</p><h1 id="coach-title">來講兩句，<em>練習開口。</em></h1><p class="intro">選一個熟悉的場景，阿姆在電話那頭等你。</p></div>
+      <div class="scene-picker" role="group" aria-label="選擇練習情境"><button class="scene-button selected" data-scene="family">☎ 和老家媽媽通電話</button><button class="scene-button" data-scene="market">🥬 傳統市場買菜</button></div>
+      <div class="chat-card"><div class="chat-head"><span class="avatar">阿</span><div><strong id="coach-name">阿姆</strong><small id="coach-status">客語口說陪練</small></div><span class="online-dot" aria-label="可以開始練習"></span></div><div class="chat-messages" id="chat-messages" aria-live="polite"><div class="bubble-row"><span class="avatar small">阿</span><div class="bubble incoming" id="opening-line">喂，你食飽吂？這禮拜工作有較輕鬆無？</div></div></div><form id="chat-form" class="chat-form"><button type="button" id="voice-input" class="icon-button" aria-label="語音輸入" title="語音輸入">🎙</button><input id="chat-input" maxlength="1000" placeholder="試著用客語回覆…" autocomplete="off" aria-label="輸入客語回覆"><button class="send-button" type="submit" aria-label="送出訊息">↑</button></form><p class="chat-hint" id="voice-hint">點麥克風可用語音輸入；無 API Key 時使用本機情境回覆。</p></div>
+      <button class="text-button" id="clear-chat">重新開始對話 ↻</button>
+    </section>
+    <section class="view" id="view-mission" aria-labelledby="mission-title">
+      <div class="greeting"><p class="eyebrow">FAMILY · 03</p><h1 id="mission-title">把關心，<em>說給家人聽。</em></h1><p class="intro">一句家常話，就是最實在的練習。</p></div>
+      <article class="mission-card"><div class="mission-top"><span class="mission-icon">✿</span><span class="mission-badge">本週親情任務</span></div><p class="mission-label">關心長輩金句</p><h2>天時恁冷，<br>衫褲愛著燒兜。</h2><p class="mission-translation">天氣這麼冷，衣服要多穿一點。</p><div class="mission-divider"></div><p class="mission-pronunciation">Tianˊ siiˊ anˋ langˋ, samˊ fuˊ oiˋ zogˋ shauˊ deuˊ.</p><div class="mission-tip"><span>✦</span><p>打電話時順口問候，讓客語回到每天的生活裡。</p></div></article>
+      <div class="streak-card"><div><span class="eyebrow">YOUR STREAK</span><p class="streak-number"><strong id="streak-count">0</strong> <span>週連續回家</span></p></div><div class="streak-flame">🔥</div></div>
+      <div class="progress-block"><div class="progress-heading"><span>客語熟練度</span><strong id="skill-percent">12%</strong></div><div class="progress-track"><span id="skill-progress" style="width:12%"></span></div><p id="progress-caption">每週完成一通電話，讓熟悉感慢慢累積。</p></div>
+      <button class="primary-button" id="complete-mission">✓　這週打電話回家了</button><p class="completion-note" id="completion-note" aria-live="polite"></p>
+    </section>
+  </main>
+  <nav class="bottom-nav" aria-label="主要導覽"><button class="nav-item active" data-view="home"><span>◷</span><small>今日練習</small></button><button class="nav-item" data-view="coach"><span>☏</span><small>AI 教練</small></button><button class="nav-item" data-view="mission"><span>♡</span><small>親情任務</small></button></nav>
+  <dialog id="settings-dialog" class="settings-dialog"><form method="dialog" id="settings-form"><div class="dialog-heading"><div><p class="eyebrow">YOUR DAILY PRACTICE</p><h2>練習設定</h2></div><button class="icon-button close-dialog" aria-label="關閉設定">×</button></div><label for="dialect-select">常用腔調</label><select id="dialect-select"><option value="四縣腔">四縣腔</option><option value="海陸腔">海陸腔</option></select><label for="reminder-time">每日提醒時段</label><input type="time" id="reminder-time" value="20:00"><p class="settings-note">設定會保存在這部裝置的瀏覽器中。</p><button class="primary-button" id="save-settings" value="save">儲存設定</button></form></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>
